@@ -1,0 +1,23 @@
+# Requires the AWS Load Balancer Controller, public ALB-discoverable subnets and
+# an ISSUED ACM certificate for both hosts.
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    # Shares one ALB with other darkphoton sites. Any Ingress that names this
+    # group can add rules to the ALB, so restrict who can create Ingresses.
+    alb.ingress.kubernetes.io/group.name: darkphoton-public
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /healthz
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+  hosts:
+    - host: aaronpsamuel.me
+      paths:
+        - path: /
+          pathType: Prefix
+    - host: www.aaronpsamuel.me
+      paths:
+        - path: /
+          pathType: Prefix

@@ -1,0 +1,7 @@
+apiVersion: v2
+name: aaronpsamuel-me
+description: Static personal website of Aaron Samuel for Kubernetes and Amazon EKS
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.25.0-0"
