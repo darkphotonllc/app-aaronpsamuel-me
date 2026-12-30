@@ -65,6 +65,16 @@ creates a release tag. Nothing syncs automatically.
 
 ### Prerequisites before the first push
 
+Items 2, 4 and 5, and the first release tag, can be set with `repo-setup` from
+[darkphotonllc/scripts](https://github.com/darkphotonllc/scripts). Review the
+dry run, then rerun without `--dry-run`:
+
+```sh
+uv run devtools repo-setup darkphotonllc/app-aaronpsamuel-me \
+  --private-key-file /path/to/github-app.private-key.pem \
+  --baseline-tag v0.1.0 --dry-run
+```
+
 1. `darkphotonllc/app-aaronpsamuel-me` exists with branch protection on `main`
    and trusted writers only.
 2. The repository OIDC subject customization is
