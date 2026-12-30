@@ -71,7 +71,8 @@ dry run, then rerun without `--dry-run`:
 
 ```sh
 uv run devtools repo-setup darkphotonllc/app-aaronpsamuel-me \
-  --private-key-file /path/to/github-app.private-key.pem \
+  --staging-key-file /path/to/staging.private-key.pem \
+  --production-key-file /path/to/production.private-key.pem \
   --baseline-tag v0.1.0 --dry-run
 ```
 
