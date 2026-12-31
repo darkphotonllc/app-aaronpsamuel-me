@@ -10,8 +10,9 @@ The personal website of Aaron Samuel: a static React 18 + TypeScript + Vite
 application with React Router client-side routing. `src/main.tsx` mounts the
 app; `src/App.tsx` owns routes, pages and navigation; `src/config/site.ts` holds
 public profile and project data; `src/styles.css` and `src/components/Icon.tsx`
-provide local styling and icons. There is no application API, database, runtime
-configuration, analytics or contact form. Read `README.md` and
+provide local styling and icons. Public pages are static; `/account` checks
+same-origin platform authentication endpoints. Cognito and server-side sessions
+are platform-owned. There is no application database, analytics or contact form. Read `README.md` and
 `docs/architecture.md` for current behavior and deployment boundaries.
 
 It is a sibling of the Darkphoton site: the same design system and delivery

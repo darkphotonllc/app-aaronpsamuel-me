@@ -22,10 +22,12 @@ flowchart LR
 The site is a client-rendered React application built by Vite.
 [`src/main.tsx`](../src/main.tsx) mounts the app inside `BrowserRouter`;
 [`src/App.tsx`](../src/App.tsx) defines the pages (`/`, `/about`, `/projects`,
-`/contact` and not-found), navigation, page titles and route focus. Public
-profile data lives in [`src/config/site.ts`](../src/config/site.ts). There is no
-backend, data store, contact form or runtime configuration; contact uses
-`mailto:`. All browser-delivered content is public.
+`/contact`, `/account` and not-found), navigation, page titles and route focus.
+Public profile data lives in [`src/config/site.ts`](../src/config/site.ts).
+There is no application data store or contact form; contact uses `mailto:`.
+The account route alone calls same-origin platform authentication endpoints.
+The platform owns Cognito login/callback and server-side sessions; the app
+never receives OAuth tokens and is not an API authorization boundary.
 
 The multi-stage [`Dockerfile`](../Dockerfile) builds with Node and copies `dist/`
 into unprivileged Nginx. [`nginx.conf`](../nginx.conf) serves assets, falls back
@@ -54,6 +56,13 @@ operators should be able to create Ingresses.
 | Cluster, AWS Load Balancer Controller | existing platform |
 
 ## Verification
+
+The platform owns a separate `/auth` Ingress in the shared ALB group.
+`platformAuth.enabled` stays false until coordinated manual rollout. Preview
+uses its own pool and trusted localhost TLS on port 9443. The container reports
+disabled authentication without platform routing, and permits only same-origin
+connections/forms in CSP. See the
+[platform gateway runbook](https://github.com/darkphotonllc/cluster-services-config/blob/main/services/website-auth/README.md).
 
 The [Playwright suite](../tests/site.spec.ts) exercises desktop and mobile
 routes, navigation, external links and the no-external-request expectation.

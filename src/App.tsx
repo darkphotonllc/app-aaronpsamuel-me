@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Icon from './components/Icon'
+import Account from './components/Account'
 import { companyUrl, contactEmail, githubUrl, journey, projects, skills } from './config/site'
 
 const titles: Record<string, string> = {
@@ -8,6 +9,7 @@ const titles: Record<string, string> = {
   '/about': 'About',
   '/projects': 'Projects',
   '/contact': 'Contact',
+  '/account': 'Account',
 }
 
 function Brand() {
@@ -37,6 +39,7 @@ function Header() {
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/account">Account</NavLink>
           <NavLink to="/contact" className="nav-contact">Contact <Icon name="arrow" /></NavLink>
         </nav>
       </div>
@@ -133,6 +136,7 @@ export default function App() {
       <Route path="/about" element={<About />} />
       <Route path="/projects" element={<Projects />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/account" element={<Account />} />
       <Route path="*" element={<NotFound />} />
     </Routes></main><Footer />
   </>

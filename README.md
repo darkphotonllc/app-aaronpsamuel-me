@@ -2,8 +2,9 @@
 
 The personal website of Aaron Samuel: a static React + TypeScript + Vite
 application, packaged as an unprivileged Nginx container and Helm chart, and
-delivered through GitOps to kind and Amazon EKS. No API, database, analytics,
-remote fonts or third-party UI services.
+delivered through GitOps to kind and Amazon EKS. Static public pages and an
+invite-only account UI; no application database, analytics, remote fonts or
+third-party UI services.
 
 ## Project guide
 
@@ -21,6 +22,22 @@ or `VITE_` variables. Commands that publish images or change a cluster require
 explicit approval.
 
 ## Local development
+
+### Account access
+
+`/account` checks same-origin authentication configuration and session identity.
+Public pages make no authentication requests. The platform-owned Cognito
+gateway handles login/callback, tokens, server-side sessions and POST logout.
+Neither secrets nor OAuth tokens are stored in browser JavaScript.
+Signup is invitation-only; recovery is on Cognito's managed sign-in screen.
+Disabled access and session failures are shown explicitly.
+
+The container returns disabled configuration until platform `/auth` routing
+is installed. Its CSP permits only same-origin connections/forms.
+Helm's `platformAuth.enabled` defaults to false; coordinated activation uses
+the existing shared ALB group. Preview needs trusted localhost TLS on port 9443
+and its own pool. See the
+[platform gateway runbook](https://github.com/darkphotonllc/cluster-services-config/blob/main/services/website-auth/README.md).
 
 Use Node.js 24 LTS (minimum 22.12).
 
